@@ -50,8 +50,8 @@ let newP={
     category:formAdd["inpCat"].value,
     status: formAdd["select"].value==="true",
       images: [],
-      description: "kjkijrtikjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj",
-      tags: [jknjnj],
+      description: "",
+      tags: [],
       featured: false
 }
 

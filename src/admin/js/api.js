@@ -105,7 +105,7 @@ export async function get2(search="",  status=""){
     try {
         let query = []
 if(status==="All"){
-    return ;
+   get()
 }
         if (search) query.push(`q=${search}`)
         
