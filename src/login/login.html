@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Greenshop-Login</title>
+
+ <link rel="icon" href="../../Images/Vector (4).png">
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.18.0/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style>
+  body { font-family: 'Inter', 
+   sans-serif;
+ }
+ .eye-btn { 
+    color: #9CA3AF; 
+}
+.navbar p:hover{
+color:#46A358;
+}
+input{
+    outline: none;
+}
+ 
+  dialog#authDialog {
+    width: 100%;
+    max-width: 420px;
+    position: absolute;
+    left:35%;
+    top:5%;
+    border: none;
+    border-radius: 6px;
+    padding: 32px 32px 28px;
+    background: #ffffff;
+  }
+ 
+  dialog#authDialog::backdrop {
+    background: rgba(20, 24, 20, 0.45);
+  }
+ 
+  .modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: #4a9c4a;
+    cursor: pointer;
+  }
+ 
+  .tabs {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+ 
+  .tab-btn {
+    background: none;
+    border: none;
+    font-size: 22px;
+    font-weight: 600;
+    color: #b9b9b9;
+    cursor: pointer;
+  }
+  .tab-btn.active { color: #4caf50; }
+  .tab-divider { color: #d5d5d5; font-size: 18px; }
+ 
+  .subtitle {
+    text-align: center;
+    font-size: 13px;
+    color: #6b6b6b;
+    margin: 0 0 20px;
+  }
+ 
+  .field { position: relative; margin-bottom: 12px; }
+ 
+  .field input {
+    width: 100%;
+    height: 44px;
+    border: 1px solid #e2e2e2;
+    border-radius: 4px;
+    padding: 0 40px 0 14px;
+    font-size: 14px;
+    color: #333;
+    outline: none;
+  }
+  .field input::placeholder { color: #a8a8a8; }
+  .field input:focus { border-color: #4caf50; }
+ 
+  .field .toggle-visibility {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #a8a8a8;
+    cursor: pointer;
+  }
+ 
+  .btn-primary {
+    width: 100%;
+    height: 46px;
+    border: none;
+    border-radius: 4px;
+    background: #4caf50;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+ 
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 22px 0 18px;
+  }
+  .divider::before, .divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #ececec;
+  }
+  .divider span { font-size: 12px; color: #9b9b9b; white-space: nowrap; }
+ 
+  .btn-social {
+    width: 100%;
+    height: 44px;
+    border: 1px solid #e2e2e2;
+    border-radius: 4px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #333;
+    cursor: pointer;
+    margin-bottom: 10px;
+  }
+  .btn-social:last-child { margin-bottom: 0; }
+
+ 
+</style>
+</head>
+<body class="bg-white text-[#3D3D3D]">
+
+      <header>
+        <div class="navbar flex items-start justify-between pt-[40px] px-[20px] border-b-[1px] border-[#46A35880]">
+            <img src="../../Images/Logo.png" alt="Logo">
+            <div class="flex items-center gap-[60px] pt-[5px]">
+                <a href="../../src/index.html"><p class="text-[#3D3D3D] pb-[20px]">Home</p></a>
+                <a href="../../src/info/info.html"><p class="text-[#3D3D3D]  pb-[20px]">Shop</p></a>
+                <a href="#"><p class="text-[#3D3D3D] pb-[20px]">Plant Care</p></a>
+                <a href="#"><p class="text-[#3D3D3D] pb-[20px]">Blogs</p></a>
+            </div>
+            <div class="flex items-center gap-[40px]">
+                <img src="../../Images/Vector (1).png" alt="Lupa">
+                <img src="../../Images/Vector.png" alt="Cart" class="cart">
+    <a href="../../src/login/login.html"><button class="text-[white] rounded-[6px] w-[100px] h-[35px] flex items-center gap-[10px] p-[10px] bg-[#46A358]"><img src="../../Images/Logout.png" alt="">Login</button></a>
+               
+            </div>
+        </div>
+    </header>
+
+
+    <section class="flex max-w-[1440px] mx-auto px-[20px] py-[60px] gap-[60px]">
+
+        
+        <aside class="w-[280px] ">
+            <div class="bg-[#FAFAFA] rounded-[10px] py-[24px]">
+                <h2 class="text-[20px] font-bold text-[#1A1A1A] px-[24px] mb-[20px]">My Account</h2>
+                <nav class="flex flex-col">
+                    <a href="#" class="flex items-center gap-[12px] px-[24px] py-[12px] border-l-[3px] border-[#46A358] bg-white text-[#46A358] font-semibold">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#46A358" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        Account Details
+                    </a>
+                    <a href="../../src/admin/admin.html" class="flex items-center gap-[12px] px-[24px] py-[12px] border-l-[3px] border-transparent text-[#6B7280] hover:text-[#3D3D3D] transition-colors">
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="20" height="20" stroke-linecap="round" stroke-linejoin="round"><path d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" /><path d="M8 3.5L9.2 5.5L12 3L14.8 5.5L16 3.5" stroke-width="1.3" />
+</svg>
+                        Admin
+                    </a>
+                    <a href="#" class="flex items-center gap-[12px] px-[24px] py-[12px] border-l-[3px] border-transparent text-[#6B7280] hover:text-[#3D3D3D] transition-colors">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                        Orders
+                    </a>
+                    <a href="#" class="flex items-center gap-[12px] px-[24px] py-[12px] border-l-[3px] border-transparent text-[#6B7280] hover:text-[#3D3D3D] transition-colors">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                        Wishlist
+                    </a>
+                    <a href="#" class="flex items-center gap-[12px] px-[24px] py-[12px] border-l-[3px] border-transparent text-[#6B7280] hover:text-[#3D3D3D] transition-colors">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        Reports
+                    </a>
+                    <a href="#" class="flex items-center gap-[12px] px-[24px] py-[12px] border-l-[3px] border-transparent text-[#6B7280] hover:text-[#3D3D3D] transition-colors">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Downloads
+                    </a>
+                    <a href="#" class="flex items-center gap-[12px] px-[24px] py-[12px] border-l-[3px] border-transparent text-[#6B7280] hover:text-[#3D3D3D] transition-colors">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        Support
+                    </a>
+                </nav>
+                <button class="logout border-t border-[#E5E7EB] mt-[16px] pt-[16px] px-[24px]">
+                    <a href="#" class="flex items-center gap-[12px] text-[#46A358] font-semibold">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#46A358" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                        Logout
+                    </a>
+                </button>
+            </div>
+        </aside>
+
+       
+        <section class="flex-1">
+
+            <h1 class="text-[22px] font-bold text-[#1A1A1A] mb-[24px]">Personal Information</h1>
+<form class="userForm">
+            <div class="grid grid-cols-2 gap-x-[40px] gap-y-[24px] mb-[40px]">
+                <div>
+                    <label class="block text-[14px] mb-[8px]">First Name <span class="text-red-500">*</span></label>
+                    <input type="text" placeholder="Enter your first name" name="inpName" class="w-full h-[46px] px-[16px] border border-[#E5E7EB] rounded-[8px] text-[14px] transition-all">
+                </div>
+                <div>
+                    <label class="block text-[14px] mb-[8px]">Last Name <span class="text-red-500">*</span></label>
+                    <input type="text" placeholder="Enter your last name" name="inpSurname"  class="w-full h-[46px] px-[16px] border border-[#E5E7EB] rounded-[8px] text-[14px] transition-all">
+                </div>
+
+                <div>
+                    <label class="block text-[14px] mb-[8px]">Email address <span class="text-red-500">*</span></label>
+                    <input type="text" name="inpEmail"  placeholder="you@example.com" class="w-full h-[46px] px-[16px] border border-[#E5E7EB] rounded-[8px] text-[14px] transition-all">
+                </div>
+                <div>
+                    <label class="block text-[14px] mb-[8px]">Phone Number <span class="text-red-500">*</span></label>
+                    <div class="flex">
+                        <div class="flex items-center gap-[6px] h-[46px] px-[14px] border border-[#E5E7EB] border-r-0 rounded-l-[8px] text-[14px] text-[#3D3D3D] bg-[#FAFAFA]">
+                            +992
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                        </div>
+                        <input type="tel" placeholder="5xxxxxxxx" name="inpTel" class="w-full h-[46px] px-[16px] border border-[#E5E7EB] rounded-r-[8px] text-[14px] transition-all">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[14px] mb-[8px]">Username <span class="text-red-500">*</span></label>
+                    <input type="text" name="inpUsername"  placeholder="Choose a username" class="w-full h-[46px] px-[16px] border border-[#E5E7EB] rounded-[8px] text-[14px] transition-all">
+                </div>
+                <div>
+                    <label class="block text-[14px] mb-[8px]">Photo</label>
+                    <div class="flex items-center gap-[16px]">
+                        <div class="w-[46px] h-[46px] rounded-full border border-[#E5E7EB] flex items-center justify-center bg-[#FAFAFA]">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#46A358" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                        </div>
+                        <button type="button" class="bg-[#46A358] hover:bg-[#3d8f4c] text-white text-[14px] font-medium px-[20px] h-[38px] rounded-[6px] transition-colors">Change</button>
+                        <button type="button" class="text-[#3D3D3D] text-[14px] hover:text-red-500 transition-colors">Remove</button>
+                    </div>
+                </div>
+            </div>
+
+            <h1 class="text-[22px] font-bold text-[#1A1A1A] mb-[24px]">Password change</h1>
+
+            <div class="max-w-[600px] flex flex-col gap-[24px]">
+                <div>
+                    <label class="block text-[14px] mb-[8px]">Current password</label>
+                    <div class="relative">
+                        <input type="password" name="inpPassword1"  placeholder="Enter current password" class="w-full h-[46px] px-[16px] pr-[44px] border border-[#E5E7EB] rounded-[8px] text-[14px] transition-all">
+                        <button type="button" class="eye-btn absolute right-[14px] top-1/2 -translate-y-1/2">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[14px] mb-[8px]">New password</label>
+                    <div class="relative">
+                        <input type="password" name="inpPassword2" placeholder="Enter new password" class="w-full h-[46px] px-[16px] pr-[44px] border border-[#E5E7EB] rounded-[8px] text-[14px] transition-all">
+                        <button type="button" class="eye-btn absolute right-[14px] top-1/2 -translate-y-1/2">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[14px] mb-[8px]">Confirm new password</label>
+                    <div class="relative">
+                        <input type="password" name="inpPassword3" placeholder="Repeat new password" class="w-full h-[46px] px-[16px] pr-[44px] border border-[#E5E7EB] rounded-[8px] text-[14px] transition-all">
+                        <button type="button" class="eye-btn absolute right-[14px] top-1/2 -translate-y-1/2">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="saveChange bg-[#46A358] hover:bg-[#3d8f4c] text-white font-semibold w-[160px] h-[46px] rounded-[8px] mt-[8px] transition-colors">
+                    Save Change
+                </button>
+            </div>
+            </form>
+
+        </section>
+    </section>
+
+
+
+<dialog id="authDialog"  class="registerDialog">
+  <button class="modal-close " type="button" >&#10005;</button>
+ 
+  <div class="tabs">
+    <button class="tab-btn" type="button">Login</button>
+    <span class="tab-divider">|</span>
+    <button class="tab-btn active" type="button">Register</button>
+  </div>
+ 
+  <p class="subtitle">Enter your email and password to register.</p>
+ 
+  <form class="registerForm">
+    <div class="field">
+      <input required type="text" placeholder="Username" name="inpUsername">
+    </div>
+ 
+    <div class="field">
+      <input required type="text" placeholder="Enter your email address" name="inpEmail">
+    </div>
+ 
+    <div class="field">
+      <input required type="password" placeholder="Password" id="passwordInput" name="inpPassword">
+      <button type="button" class="toggle-visibility" onclick="passwordInput.type = passwordInput.type === 'password' ? 'text' : 'password'">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8M6.6 6.7C4.5 8.1 3 10 2 12c1.6 3.6 5.5 7 10 7 1.6 0 3.1-.4 4.5-1.1M9.9 4.2A10.6 10.6 0 0112 4c4.5 0 8.4 3.4 10 7-.6 1.3-1.4 2.6-2.5 3.7"/></svg>
+      </button>
+    </div>
+ 
+    <div class="field">
+      <input required type="password" placeholder="Confirm password" name="inpConfirm">
+    </div>
+ 
+    <button type="submit" class="registerBtn btn-primary">Register</button>
+  </form>
+ 
+  <div class="divider"><span>Or register with</span></div>
+ 
+  <button class="btn-social" type="button">
+    <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 8 3l5.7-5.7C34.5 6.1 29.5 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20c11 0 19.6-8 19.6-20 0-1.3-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.6 16 19 13 24 13c3.1 0 5.8 1.1 8 3l5.7-5.7C34.5 6.1 29.5 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 10-2 13.5-5.2l-6.2-5.3C29.3 35.4 26.8 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.6 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-1 3-3.1 5.4-5.9 6.9l6.2 5.3C39.5 37.1 44 31.5 44 24c0-1.3-.1-2.3-.4-3.5z"/></svg>
+    <span>Continue with Google</span>
+  </button>
+ 
+  <button class="btn-social" type="button">
+    <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#1877F2" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.7 4.53-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.89v2.26h3.32l-.53 3.49h-2.79V24C19.61 23.1 24 18.1 24 12.07z"/></svg>
+    <span>Continue with Facebook</span>
+  </button>
+</dialog>
+ 
+
+
+
+    
+<script src="../../src/login/login.js" type="module"></script>
+</body>
+</html>

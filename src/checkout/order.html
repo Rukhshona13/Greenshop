@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greenshop-Checkout</title>
+    <link rel="icon" href="../../Images/Vector (4).png">
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.18.0/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<style>
+
+body{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-right: 60px;
+    padding-left: 60px;
+    padding-bottom: 30px;
+}
+
+.navbar p:hover{
+color:#46A358;
+}
+button:hover{
+background-color: #3f754b;
+}
+
+.qty-btn:hover{
+    background-color: #3f754b;
+}
+
+.cart-row{
+    border-bottom: 1px solid #EDEDED;
+}
+
+.checkout-btn:hover{
+    background-color: #3f754b;
+}
+ 
+input:focus, select:focus, textarea:focus{
+    outline: none;
+    border-color: #46A358;
+}
+ 
+.place-order-btn:hover{
+    background-color: #3f754b;
+}
+ 
+.pay-option.checked{
+    border-color: #46A358;
+}
+ 
+.radio-dot{
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #46A358;
+}
+ 
+
+</style>
+<body>
+    <header>
+        <div class="navbar flex items-start justify-between pt-[40px] px-[20px] border-b-[1px] border-[#46A35880]">
+            <img src="../../Images/Logo.png" alt="Logo">
+            <div class="flex items-center gap-[60px] pt-[5px]">
+                <a href="../../src/index.html"><p class="text-[#3D3D3D] pb-[20px]">Home</p></a>
+                <a href="../../src/info/info.html"><p class="text-[#3D3D3D] font-bold border-b-3 border-[#46A358] pb-[20px]">Shop</p></a>
+                <a href="#"><p class="text-[#3D3D3D] pb-[20px]">Plant Care</p></a>
+                <a href="#"><p class="text-[#3D3D3D] pb-[20px]">Blogs</p></a>
+            </div>
+            <div class="flex items-center gap-[40px]">
+                <img src="../../Images/Vector (1).png" alt="Lupa">
+                <img src="../../Images/Vector.png" alt="Cart" class="korzina">
+    <a href="../../src/login/login.html"><button class="text-[white] rounded-[6px] w-[100px] h-[35px] flex items-center gap-[10px] p-[10px] bg-[#46A358]"><img src="../../Images/Logout.png" alt="">Login</button></a>
+                
+            </div>
+        </div>        
+    </header>
+
+
+
+
+    
+    <div class="flex items-center gap-[8px] pt-[24px] pb-[20px] text-[13px]">
+        <a href="../../src/index.html"><span class="font-semibold text-[#3D3D3D]">Home</span></a>
+        <span class="text-[#BDBDBD]">/</span>
+        <a href="../../src/info/info.html"><span class="text-[#7A7A7A]">Shop</span></a>
+        <span class="text-[#BDBDBD]">/</span>
+        <span class="text-[#7A7A7A]">Checkout</span>
+    </div>
+ 
+    <div class="flex items-start gap-[60px] pt-[10px]">
+ 
+        <form id="checkoutForm" class="addressForm flex-1" >
+ 
+            <p class="text-[17px] font-semibold mb-[24px]">Billing Address</p>
+ 
+            <div class="grid grid-cols-2 gap-[24px] mb-[20px]">
+                <div>
+                    <label class="text-[14px] text-[#3D3D3D] mb-[8px] block">First Name <span class="text-[#E14848]">*</span></label>
+                    <input required name="firstName" type="text" class="w-full border-[1px] border-[#EDEDED] rounded-[6px] px-[14px] py-[12px] text-[14px]">
+                </div>
+                <div>
+                    <label class="text-[14px] text-[#3D3D3D] mb-[8px] block">Last Name <span class="text-[#E14848]">*</span></label>
+                    <input required name="lastName" type="text" class="w-full border-[1px] border-[#EDEDED] rounded-[6px] px-[14px] py-[12px] text-[14px]">
+                </div>
+            </div>
+ 
+            <div class="grid grid-cols-2 gap-[24px] mb-[20px]">
+                <div>
+                    <label class="text-[14px] text-[#3D3D3D] mb-[8px] block">Country / Region <span class="text-[#E14848]">*</span></label>
+                    <select required name="country" class="w-full border-[1px] border-[#EDEDED] rounded-[6px] px-[14px] py-[12px] text-[14px] text-[#7A7A7A]">
+                        <option value="" disabled selected>Select a country / region</option>
+                        <option value="TJ">Tajikistan</option>
+                        <option value="US">United States</option>
+                        <option value="RU">Russia</option>
+                        <option value="SA">Saudi Arabia</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="text-[14px] text-[#3D3D3D] mb-[8px] block">Town / City <span class="text-[#E14848]">*</span></label>
+                    <input required name="city" type="text" class="w-full border-[1px] border-[#EDEDED] rounded-[6px] px-[14px] py-[12px] text-[14px]">
+                </div>
+            </div>
+ 
+           
+ 
+           
+ 
+            <div class="grid grid-cols-2 gap-[24px] mb-[24px]">
+                <div>
+                    <label class="text-[14px] text-[#3D3D3D] mb-[8px] block">Email address <span class="text-[#E14848]">*</span></label>
+                    <input required name="email" type="text" class="w-full border-[1px] border-[#EDEDED] rounded-[6px] px-[14px] py-[12px] text-[14px]">
+                </div>
+                <div>
+                    <label class="text-[14px] text-[#3D3D3D] mb-[8px] block">Phone Number <span class="text-[#E14848]">*</span></label>
+                    <div class="flex border-[1px] border-[#EDEDED] rounded-[6px] overflow-hidden">
+                        <select name="phoneCode" class="border-r-[1px] border-[#EDEDED] px-[10px] text-[14px] text-[#3D3D3D] bg-white">
+                            <option value="+966">+966</option>
+                            <option value="+992">+992</option>
+                            <option value="+1">+1</option>
+                            <option value="+7">+7</option>
+                        </select>
+                        <input required name="phone" type="tel" class="w-full px-[14px] py-[12px] text-[14px] outline-none">
+                    </div>
+                </div>
+            </div>
+ 
+            <label class="flex items-center gap-[10px] mb-[24px] cursor-pointer select-none">
+                <span class="w-[16px] h-[16px] rounded-full border-[1.5px] border-[#46A358] inline-block"></span>
+                <span class="text-[14px] font-medium text-[#3D3D3D]">Ship to a different address?</span>
+                <input type="checkbox" name="shipDifferent" class="hidden">
+            </label>
+ 
+            <div>
+                <label class="text-[14px] text-[#3D3D3D] mb-[8px] block">Order notes (optional)</label>
+                <textarea name="notes" rows="6" class="w-full border-[1px] border-[#EDEDED] rounded-[6px] px-[14px] py-[12px] text-[14px]"></textarea>
+            </div>
+ 
+        </form>
+ 
+        
+        <div class="w-[340px] shrink-0">
+ 
+            <p class="text-[17px] font-semibold mb-[20px]">Your Order</p>
+            <div class="mainBox"></div>
+ 
+            <div class="flex items-center justify-between pb-[14px] border-b-[1px] border-[#EDEDED] text-[14px] font-medium text-[#3D3D3D]">
+                <span>Products</span>
+                <span>Subtotal</span>
+            </div>
+ 
+            <div id="orderRows"></div>
+ 
+            <div class="flex items-center justify-between py-[14px] border-b-[1px] border-[#EDEDED] text-[13.5px]">
+                <span>Have a coupon code? <a href="../cart/cart.html" class="text-[#46A358]">Click here</a></span>
+            </div>
+ 
+            <div class="flex justify-between py-[10px] text-[14.5px] text-[#3D3D3D]">
+                <span>Subtotal</span>
+                <span id="subtotal" class="total1 font-semibold">$0.00</span>
+            </div>
+            <div class="flex justify-between py-[10px] text-[14.5px] text-[#3D3D3D]">
+                <span>Coupon Discount</span>
+                <span id="discount" class="font-semibold">(-) $0.00</span>
+            </div>
+            <div class="flex justify-between items-start py-[10px] text-[14.5px] text-[#3D3D3D]">
+                <span>Shiping</span>
+                <div class="text-right">
+                    <p id="shipping" class="font-semibold">$16.00</p>
+                    <a href="#" class="text-[12px] text-[#46A358]">View shipping charge</a>
+                </div>
+            </div>
+ 
+            <div class="flex justify-between items-center pt-[18px] border-t-[1px] border-[#EDEDED] mb-[24px]">
+                <span class="text-[16px] font-semibold">Total</span>
+                <span id="grandTotal" class="totalSum text-[20px] font-bold text-[#46A358]">$0.00</span>
+            </div>
+ 
+            <p class="text-[16px] font-semibold mb-[14px]">Payment Method</p>
+ 
+            <div class="flex flex-col gap-[12px] mb-[24px]">
+                <label class="pay-option flex items-center justify-between border-[1px] border-[#EDEDED] rounded-[6px] px-[16px] py-[14px] cursor-pointer">
+                    <span class="flex items-center gap-[10px]">
+                        <input type="radio" name="payment" value="card" class="pay-radio accent-[#46A358] w-[16px] h-[16px]">
+                    </span>
+                    <span class="flex items-center gap-[8px]">
+                        <img src="../../Images/image 16.png" alt="PayPal" class="h-[16px]">
+                        
+                    </span>
+                </label>
+ 
+                <label class="pay-option flex items-center gap-[10px] border-[1px] border-[#EDEDED] rounded-[6px] px-[16px] py-[14px] cursor-pointer">
+                    <input type="radio" name="payment" value="bank" class="pay-radio accent-[#46A358] w-[16px] h-[16px]">
+                    <span class="text-[14px] text-[#3D3D3D]">Dorect bank transfer</span>
+                </label>
+ 
+                <label class="pay-option checked flex items-center gap-[10px] border-[1px] rounded-[6px] px-[16px] py-[14px] cursor-pointer">
+                    <input type="radio" name="payment" value="cod" checked class="pay-radio accent-[#46A358] w-[16px] h-[16px]">
+                    <span class="text-[14px] text-[#3D3D3D]">Cash on delivery</span>
+                </label>
+            </div>
+ 
+            <button type="submit"  class="place-order-btn w-full bg-[#46A358] text-white rounded-[6px] py-[15px] text-[14.5px] font-semibold">
+                Place Order
+            </button>
+ 
+        </div>
+ 
+    </div>
+
+
+
+
+
+
+
+
+    <footer class="pt-[80px]">
+        <div class="t1 bg-[#FBFBFB] py-[30px] flex items-center">
+            <div class="b1 bg-[#FBFBFB] py-[0px] px-[30px] w-[290px] text-start border-r-1 border-[#46A3581A]">
+                <img src="../../Images/кактус.png" alt="plant" class="w-[100px]">
+                <p class="text-[#3D3D3D] text-[17px]"><b>Garden Care</b></p>
+                <p class="text-[#727272] text-[14px]">We are an online plant shop <br> offering a wide range of cheap and trendy plants.</p>
+            </div>
+            <div class="b2 bg-[#FBFBFB] py-[0px] px-[30px] w-[290px] text-start border-r-1 border-[#46A3581A]">
+                <img src="../../Images/кактус1.png" alt="plant" class="w-[100px]">
+                <p class="text-[#3D3D3D] text-[17px]"><b>Plant Renovation</b></p>
+                <p class="text-[#727272] text-[14px]">We are an online plant shop <br> offering a wide range of cheap and trendy plants.</p>
+            </div>
+            <div class="b3 bg-[#FBFBFB] py-[0px] px-[30px] w-[290px] text-start border-r-1 border-[#46A3581A]">
+                <img src="../../Images/лейка.png" alt="plant" class="w-[100px]">
+                <p class="text-[#3D3D3D] text-[17px]"><b>Watering Graden</b></p>
+                <p class="text-[#727272] text-[14px]">We are an online plant shop <br> offering a wide range of cheap and trendy plants.</p>
+            </div>
+            <div class="b4 bg-[#FBFBFB] py-[0px] px-[30px] text-start w-[400px] flex flex-col gap-[15px]">
+                <p class="text-[#3D3D3D]"><b>Would you like to join newsletters?</b></p>
+                <div class="flex items-center">
+                    <input type="email" placeholder="enter your email address..." class="pl-[10px] py-[10px] rounded-l-[6px] pr-[55px] text-[14px] bg-[white] shadow-lg">
+                    <button class="text-[white] bg-[#46A358] rounded-r-[6px] p-[8px] shadow-lg"><b>Join</b></button>
+                </div>
+                <p class="text-[#727272] text-[13px]">We usually post offers and challenges in newsletter. We're br your online houseplant
+                    destination. We offer a wide range of
+                    houseplants and accessories shipped directly from our (green)house to yours!</p>
+            </div>
+        </div>
+
+        <div class="t2 p-[30px] bg-[#46A3581A] border-1 border-[#46A358] grid grid-cols-4">
+            <img src="../../Images/Logo.png" alt="Logo">
+            <div class="flex items-center gap-[10px]">
+                <img src="../../Images/Calling.png" alt="">
+                <p class="text-[#3D3D3D] text-[14px]">70 West Buckingham Ave. Farmingdale, NY 11735</p>
+            </div>
+            <div class="flex items-center gap-[10px]">
+                <img src="../../Images/Message.png" alt="">
+                <p class="text-[#3D3D3D] text-[14px]">contact@greenshop.com</p>
+            </div>
+            <div class="flex items-center gap-[10px]">
+                <img src="../../Images/Calling.png" alt="">
+                <p class="text-[#3D3D3D] text-[14px]">+88 01911 717 490</p>
+            </div>
+        </div>
+
+        <div class="t3 bg-[#FBFBFB] p-[30px] grid grid-cols-4 border-b-1 border-[#46A35833]">
+            <div class="flex flex-col gap-[10px]">
+                <p class="text-[#3D3D3D] text-[18px]"><b>My Account</b></p>
+                <p class="text-[14px] text-[#3D3D3D]">My Account</p>
+                <p class="text-[14px] text-[#3D3D3D]">Our stores</p>
+                <p class="text-[14px] text-[#3D3D3D]">Contact us</p>
+                <p class="text-[14px] text-[#3D3D3D]">Career</p>
+                <p class="text-[14px] text-[#3D3D3D]">Specials</p>
+            </div>
+            <div class="flex flex-col gap-[10px]">
+                <p class="text-[#3D3D3D] text-[18px]"><b>Help & Guide</b></p>
+                <p class="text-[14px] text-[#3D3D3D]">Help Center</p>
+                <p class="text-[14px] text-[#3D3D3D]">How to Buy</p>
+                <p class="text-[14px] text-[#3D3D3D]">Shipping & Delivery</p>
+                <p class="text-[14px] text-[#3D3D3D]">Product Policy</p>
+                <p class="text-[14px] text-[#3D3D3D]">How to Return</p>
+            </div>
+            <div class="flex flex-col gap-[10px]">
+                <p class="text-[#3D3D3D] text-[18px]"><b>Categories</b></p>
+                <p class="text-[14px] text-[#3D3D3D]">House Plants</p>
+                <p class="text-[14px] text-[#3D3D3D]">Potter Plants</p>
+                <p class="text-[14px] text-[#3D3D3D]">Seeds</p>
+                <p class="text-[14px] text-[#3D3D3D]">Small Plants</p>
+                <p class="text-[14px] text-[#3D3D3D]">Accessories</p>
+            </div>
+            <div class="flex flex-col gap-[20px]">
+                <div class="flex flex-col gap-[10px]">
+                    <p class="text-[#3D3D3D] text-[18px]"><b>Social Media</b></p>
+                    <div class="icons flex items-center gap-[10px]">
+                        <div class="socialIcon p-[10px] border-1 border-[#46A35833] rounded-[4px]"><img src="../../Images/Facebook.png" alt=""></div>
+                        <div class="socialIcon p-[10px] border-1 border-[#46A35833] rounded-[4px]"><img src="../../Images/Instagram.png" alt=""></div>
+                        <div class="socialIcon p-[10px] border-1 border-[#46A35833] rounded-[4px]"><img src="../../Images/Twitter.png" alt=""></div>
+                        <div class="socialIcon p-[10px] border-1 border-[#46A35833] rounded-[4px]"><img src="../../Images/Linkedin.png" alt=""></div>
+                        <div class="socialIcon p-[10px] border-1 border-[#46A35833] rounded-[4px]"><img src="../../Images/Union.png" alt=""></div>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-[10px]">
+                    <p class="text-[#3D3D3D] text-[18px]"><b>We accept</b></p>
+                    <img src="../../Images/image 16.png" alt="" class="w-[220px] h-[26px]">
+                </div>
+            </div>
+        </div>
+
+        <p class="text-[#3D3D3D] text-[14px] text-center py-[20px]">© 2021 GreenShop. All Rights Reserved.</p>
+    </footer>
+
+
+
+<!-- <dialog class="ordered absolute top-[15%] left-[40%] p-[40px]">
+<div class="bg-[#46A3580F]">
+        <svg class="mx-auto mb-[12px]" width="72" height="72" viewBox="0 0 100 100" fill="none">
+            <path d="M10 30 L50 55 L90 30 V78 H10 Z" stroke="#46A358" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M10 30 L50 55 L90 30" stroke="#46A358" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M10 78 L38 55" stroke="#46A358" stroke-width="3"/>
+            <path d="M90 78 L62 55" stroke="#46A358" stroke-width="3"/>
+            <rect x="30" y="10" width="40" height="26" rx="3" stroke="#46A358" stroke-width="3"/>
+            <text x="50" y="21" text-anchor="middle" font-size="7" fill="#46A358" font-weight="700" font-family="Arial">THANK</text>
+            <text x="50" y="30" text-anchor="middle" font-size="7" fill="#46A358" font-weight="700" font-family="Arial">YOU</text>
+        </svg>
+            <p class="text-[#7A7A7A] text-[14px]">Your order has been received</p>
+</div>
+<div class="data">
+
+</div>
+
+<div class="flex justify-between items-center pt-[18px] border-t-[1px] border-[#EDEDED] mb-[24px]">
+                <span class="text-[16px] font-semibold">Total</span>
+                <span id="grandTotal" class="totalSum2 text-[20px] font-bold text-[#46A358]">$0.00</span>
+            </div>
+            <button type="submit"  class="closeDialog w-full bg-[#46A358] text-white rounded-[6px] py-[10px] text-[14.5px] font-semibold">
+                Track your order
+            </button>
+</dialog> -->
+
+
+
+<dialog class="ordered absolute top-[10%] left-1/2 -translate-x-1/2 rounded-[10px] w-[480px] p-0 overflow-hidden">
+
+    <div class="bg-[#46A3580F] text-center pt-[24px] pb-[20px] px-[20px]">
+        <svg class="mx-auto mb-[12px]" width="72" height="72" viewBox="0 0 100 100" fill="none">
+            <path d="M10 30 L50 55 L90 30 V78 H10 Z" stroke="#46A358" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M10 30 L50 55 L90 30" stroke="#46A358" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M10 78 L38 55" stroke="#46A358" stroke-width="3"/>
+            <path d="M90 78 L62 55" stroke="#46A358" stroke-width="3"/>
+            <rect x="30" y="10" width="40" height="26" rx="3" stroke="#46A358" stroke-width="3"/>
+            <text x="50" y="21" text-anchor="middle" font-size="7" fill="#46A358" font-weight="700" font-family="Arial">THANK</text>
+            <text x="50" y="30" text-anchor="middle" font-size="7" fill="#46A358" font-weight="700" font-family="Arial">YOU</text>
+        </svg>
+        <p class="text-[#7A7A7A] text-[14px]">Your order has been received</p>
+    </div>
+
+    <div class="grid grid-cols-4 gap-[10px] px-[24px] py-[16px] border-b-[1px] border-[#EDEDED] text-[13px]">
+        <div>
+            <p class="text-[#7A7A7A] mb-[4px]">Order Number</p>
+            <p class="font-semibold text-[#3D3D3D] orderNumber"></p>
+        </div>
+        <div>
+            <p class="text-[#7A7A7A] mb-[4px]">Date</p>
+            <p class="font-semibold text-[#3D3D3D] orderDate"></p>
+        </div>
+        <div>
+            <p class="text-[#7A7A7A] mb-[4px]">Total</p>
+            <p class="font-semibold text-[#3D3D3D] orderTotal"></p>
+        </div>
+        <div>
+            <p class="text-[#7A7A7A] mb-[4px]">Payment Method</p>
+            <p class="font-semibold text-[#3D3D3D] orderPayment"></p>
+        </div>
+    </div>
+
+    <div class="px-[24px] py-[16px]">
+        <p class="text-[15px] font-semibold text-[#3D3D3D] mb-[14px]">Order Details</p>
+
+        <div class="flex items-center justify-between text-[13px] font-medium text-[#3D3D3D] pb-[10px] border-b-[1px] border-[#EDEDED]">
+            <span>Products</span>
+            <div class="flex items-center gap-[60px]">
+                <span>Qty</span>
+                <span>Subtotal</span>
+            </div>
+        </div>
+
+        <div class="pp">
+
+        </div>
+       
+
+        <div class="flex justify-between items-center pt-[14px] border-t-[1px] border-[#EDEDED]">
+            <span class="text-[15px] font-semibold">Total</span>
+            <span class="totalSum2 text-[18px] font-bold text-[#46A358]"></span>
+        </div>
+    </div>
+
+    <p class="text-[#7A7A7A] text-[13px] text-center px-[24px] pb-[18px]">
+        Your order is currently being processed. You will receive an order confirmation email shortly with the expected delivery date for your items.
+    </p>
+
+    <div class="px-[24px] pb-[24px]">
+        <button type="button" class="closeDialog w-full bg-[#46A358] text-white rounded-[6px] py-[10px] text-[14.5px] font-semibold">
+            Track your order
+        </button>
+    </div>
+</dialog>
+
+
+<dialog class="vv    shadow-lg text-center absolute top-[20%] w-[250px] h-[250px] left-[40%] p-[10px]">
+    <div >
+        <p class="text-[40px] text-[#46A358] pb-[40px]">Your cart is empty! </h1>
+    </div>
+
+            <button  class="closeV w-[100px] bg-[#46A358] text-white rounded-[6px] py-[8px] text-[14.5px] font-semibold">
+               Got it
+            </button>
+</dialog>
+
+
+   
+
+
+
+<script src="../../src/checkout/js/main.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greenshop-Info</title>
+    <link rel="icon" href="../../Images/Vector (4).png">
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.18.0/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<style>
+.filter:hover{
+cursor: pointer;
+}
+body{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-right: 60px;
+    padding-left: 60px;
+    padding-bottom: 30px;
+}
+.readMore:hover{
+    color:#46A358;
+    cursor: pointer;
+}
+.navbar p:hover{
+color:#46A358;
+}
+button:hover{
+background-color: #3f754b;
+}
+
+.tab{
+    cursor: pointer;
+}
+.tab.active{
+    color: #46A358;
+    border-bottom: 2px solid #46A358;
+}
+.qtyBtn:hover{
+    background-color: #46A358;
+}
+.sizeBtn{
+    cursor: pointer;
+}
+.sizeBtn.active{
+    background-color: #46A358;
+    color: white;
+    border-color: #46A358;
+}
+.socialIcon:hover{
+    background-color:#46A358;
+}
+
+  dialog#authDialog {
+    width: 100%;
+    max-width: 420px;
+    position: absolute;
+    left:35%;
+    top:5%;
+    border: none;
+    border-radius: 6px;
+    padding: 32px 32px 28px;
+    background: #ffffff;
+  }
+ 
+  dialog#authDialog::backdrop {
+    background: rgba(20, 24, 20, 0.45);
+  }
+ 
+  .modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: #4a9c4a;
+    cursor: pointer;
+  }
+ 
+  .tabs {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+ 
+  .tab-btn {
+    background: none;
+    border: none;
+    font-size: 22px;
+    font-weight: 600;
+    color: #b9b9b9;
+    cursor: pointer;
+  }
+  .tab-btn.active { color: #4caf50; }
+  .tab-divider { color: #d5d5d5; font-size: 18px; }
+ 
+  .subtitle {
+    text-align: center;
+    font-size: 13px;
+    color: #6b6b6b;
+    margin: 0 0 20px;
+  }
+ 
+  .field { position: relative; margin-bottom: 12px; }
+ 
+  .field input {
+    width: 100%;
+    height: 44px;
+    border: 1px solid #e2e2e2;
+    border-radius: 4px;
+    padding: 0 40px 0 14px;
+    font-size: 14px;
+    color: #333;
+    outline: none;
+  }
+  .field input::placeholder { color: #a8a8a8; }
+  .field input:focus { border-color: #4caf50; }
+ 
+  .field .toggle-visibility {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #a8a8a8;
+    cursor: pointer;
+  }
+ 
+  .btn-primary {
+    width: 100%;
+    height: 46px;
+    border: none;
+    border-radius: 4px;
+    background: #4caf50;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+ 
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 22px 0 18px;
+  }
+  .divider::before, .divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #ececec;
+  }
+  .divider span { font-size: 12px; color: #9b9b9b; white-space: nowrap; }
+ 
+  .btn-social {
+    width: 100%;
+    height: 44px;
+    border: 1px solid #e2e2e2;
+    border-radius: 4px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #333;
+    cursor: pointer;
+    margin-bottom: 10px;
+  }
+  .btn-social:last-child { margin-bottom: 0; }
+
+@media (max-width: 767px){
+    body{
+      overflow-x: hidden;
+      padding-left: 16px;
+      padding-right: 16px;
+      padding-bottom: 90px; 
+    }
+    
+   .nav-item {
+    color: #B5B5B5;
+  }
+  .nav-item.active {
+    color: #46A358;
+    position: relative;
+  }
+  .nav-item.active::after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background-color: #46A358;
+  }
+ dialog#authDialog {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      top: auto;
+      margin: 0;
+      max-width: 100%;
+      width: 100%;
+      border-radius: 20px 20px 0 0;
+      padding: 28px 20px 24px;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: slideUp 0.25s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    dialog#authDialog::backdrop {
+      background: rgba(20, 24, 20, 0.55);
+    }
+
+    /* маленький "хэндл" сверху, как в bottom sheet'ах */
+    dialog#authDialog::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 4px;
+      border-radius: 2px;
+      background: #e2e2e2;
+    }
+
+    .modal-close {
+      top: 20px;
+      right: 20px;
+      font-size: 20px;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #F5F5F5;
+      border-radius: 50%;
+    }
+
+    .tabs {
+      margin-top: 12px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      font-size: 19px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      margin-bottom: 22px;
+    }
+
+    .field input {
+      height: 48px; 
+      font-size: 16px; 
+      border-radius: 8px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .btn-primary {
+      height: 50px;
+      font-size: 16px;
+      border-radius: 8px;
+      margin-top: 6px;
+    }
+
+    .divider {
+      margin: 24px 0 16px;
+    }
+
+    .btn-social {
+      height: 48px;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+  
+    
+    }
+</style>
+<body>
+
+
+
+<!-- Mobile============================================== -->
+  <header class="flex md:hidden items-center gap-[12px] pt-[20px]">
+      <div class="flex items-center flex-1 bg-[#FBFBFB] rounded-[8px] px-[14px] h-[46px] gap-[10px]">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9B9B9B" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="text" placeholder="Find your plants" class="flex-1 bg-transparent outline-none text-[14px] text-[#3D3D3D] placeholder-[#9B9B9B]">
+      </div>
+      <button class="w-[46px] h-[46px] rounded-[10px] bg-[#46A358] flex items-center justify-center flex-shrink-0" aria-label="Filters" id="mobileFilterBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="#46A358"/><circle cx="15" cy="12" r="2" fill="#46A358"/><circle cx="9" cy="18" r="2" fill="#46A358"/></svg>
+      </button>
+    </header>
+
+<!-- LG=============================== -->
+    <header>
+        <div class="navbar hidden md:flex items-start justify-between pt-[40px] px-[20px] border-b-[1px] border-[#46A35880]">
+            <img src="../../Images/Logo.png" alt="Logo">
+            <div class="flex items-center gap-[60px] pt-[5px]">
+                <a href="../../src/index.html"><p class="text-[#3D3D3D] pb-[20px]">Home</p></a>
+                <a href="#"><p class="text-[#3D3D3D] font-bold border-b-3 border-[#46A358] pb-[20px]">Shop</p></a>
+                <a href="#"><p class="text-[#3D3D3D] pb-[20px]">Plant Care</p></a>
+                <a href="#"><p class="text-[#3D3D3D] pb-[20px]">Blogs</p></a>
+            </div>
+            <div class="flex items-center gap-[40px]">
+                <img src="../../Images/Vector (1).png" alt="Lupa">
+                <img src="../../Images/Vector.png" alt="Cart" class="corzina">
+    <a href="../../src/login/login.html"><button class="text-[white] rounded-[6px] w-[100px] h-[35px] flex items-center gap-[10px] p-[10px] bg-[#46A358]"><img src="../../Images/Logout.png" alt="">Login</button></a>
+                
+            </div>
+        </div>
+    </header>
+
+   
+    <div class="pt-[25px] flex items-center gap-[8px]">
+        <a href="../../src/index.html"><p class="text-[#727272] text-[14px]">Home</p></a>
+        <p class="text-[#727272] text-[14px]">/</p>
+        <p class="text-[#3D3D3D] text-[14px]">Shop</p>
+    </div>
+
+    <section class="pt-[30px] flex-col md:flex-row flex gap-[50px]">
+
+       
+        <div class="box1 flex gap-[15px]">
+            <div class="box01 flex flex-col gap-[15px]">
+                
+            </div>
+            <div class="box02 mainImageWrap bg-[#FBFBFB] rounded-[8px] w-[430px] h-[460px] flex items-center justify-center">
+            </div>
+        </div>
+
+       
+        <div class="bb flex flex-col gap-[15px] max-w-[430px] pt-[10px]">
+           
+        </div>
+    </section>
+
+    <section class="pt-[60px]">
+        <div class="flex gap-[40px] border-b-1 border-[#46A3581A]">
+            <p class="tab active text-[15px] font-medium pb-[15px]">Product Description</p>
+            <p class="tab text-[15px] font-medium text-[#727272] pb-[15px]">Reviews (5)</p>
+        </div>
+
+        <div class="pt-[25px] flex flex-col gap-[20px]">
+            <p class="text-[#727272] text-[14px] leading-[1.8]">
+                The ceramic cylinder planters come with a wooden stand to help elevate your plants off the ground.
+                The ceramic cylinder planters come with a wooden stand to help elevate your plants off the ground.
+                Care instructions guide sheet included.
+            </p>
+
+            <div>
+                <p class="text-[#3D3D3D] text-[16px] font-bold pb-[8px]">Living Room</p>
+                <p class="text-[#727272] text-[14px] leading-[1.8]">
+                    The ceramic cylinder planters come with a wooden stand to help elevate your plants off the ground.
+                    The ceramic cylinder planters come with a wooden stand to help elevate your plants off the ground.
+                </p>
+            </div>
+
+            <div>
+                <p class="text-[#3D3D3D] text-[16px] font-bold pb-[8px]">Dining Room</p>
+                <p class="text-[#727272] text-[14px] leading-[1.8]">
+                    The benefits of houseplants are endless. In addition to cleaning the air of harmful toxins,
+                    they can help to improve your mood, reduce anxiety and provide comfortable settings.
+                    It heals if your room is full of houseplants.
+                </p>
+            </div>
+
+            <div>
+                <p class="text-[#3D3D3D] text-[16px] font-bold pb-[8px]">Office</p>
+                <p class="text-[#727272] text-[14px] leading-[1.8]">
+                    The ceramic cylinder planters come with a wooden stand to help elevate your plants off the ground.
+                    The ceramic cylinder planters come with a wooden stand to help elevate your plants off the ground.
+                </p>
+            </div>
+        </div>
+    </section>
+
+  
+    <section class="pt-[60px] flex flex-col gap-[20px]">
+        <p class="text-[#3D3D3D] text-[20px] font-bold">Related Products</p>
+
+        <div class="box2 grid grid-cols-1 md:grid-cols-5 gap-[20px]">
+            
+        </div>
+        <div class="flex items-center justify-center gap-[8px] pt-[10px]">
+            <span class="w-[8px] h-[8px] rounded-full bg-[#46A358] inline-block"></span>
+            <span class="w-[8px] h-[8px] rounded-full bg-[#C6C6C6] inline-block"></span>
+        </div>
+    </section>
+
+  
+    <footer class="pt-[80px]">
+        <div class="t1 bg-[#FBFBFB] py-[30px] hidden md:flex items-center">
+            <div class="b1 bg-[#FBFBFB] py-[0px] px-[30px] w-[290px] text-start border-r-1 border-[#46A3581A]">
+                <img src="../../Images/кактус.png" alt="plant" class="w-[100px]">
+                <p class="text-[#3D3D3D] text-[17px]"><b>Garden Care</b></p>
+                <p class="text-[#727272] text-[14px]">We are an online plant shop <br> offering a wide range of cheap and trendy plants.</p>
+            </div>
+            <div class="b2 bg-[#FBFBFB] py-[0px] px-[30px] w-[290px] text-start border-r-1 border-[#46A3581A]">
+                <img src="../../Images/кактус1.png" alt="plant" class="w-[100px]">
+                <p class="text-[#3D3D3D] text-[17px]"><b>Plant Renovation</b></p>
+                <p class="text-[#727272] text-[14px]">We are an online plant shop <br> offering a wide range of cheap and trendy plants.</p>
+            </div>
+            <div class="b3 bg-[#FBFBFB] py-[0px] px-[30px] w-[290px] text-start border-r-1 border-[#46A3581A]">
+                <img src="../../Images/лейка.png" alt="plant" class="w-[100px]">
+                <p class="text-[#3D3D3D] text-[17px]"><b>Watering Graden</b></p>
+                <p class="text-[#727272] text-[14px]">We are an online plant shop <br> offering a wide range of cheap and trendy plants.</p>
+            </div>
+            <div class="b4 bg-[#FBFBFB] py-[0px] px-[30px] text-start w-[400px] flex flex-col gap-[15px]">
+                <p class="text-[#3D3D3D]"><b>Would you like to join newsletters?</b></p>
+                <div class="flex items-center">
+                    <input type="email" placeholder="enter your email address..." class="pl-[10px] py-[10px] rounded-l-[6px] pr-[55px] text-[14px] bg-[white] shadow-lg">
+                    <button class="text-[white] bg-[#46A358] rounded-r-[6px] p-[8px] shadow-lg"><b>Join</b></button>
+                </div>
+                <p class="text-[#727272] text-[13px]">We usually post offers and challenges in newsletter. We're br your online houseplant
+                    destination. We offer a wide range of
+                    houseplants and accessories shipped directly from our (green)house to yours!</p>
+            </div>
+        </div>
+
+        <div class="t2 p-[30px] bg-[#46A3581A] border-1 border-[#46A358] grid grid-cols-1 md:grid-cols-4">
+            <img src="../../Images/Logo.png" alt="Logo">
+            <div class="flex items-center gap-[10px]">
+                <img src="../../Images/Calling.png" alt="">
+                <p class="text-[#3D3D3D] text-[14px]">70 West Buckingham Ave. Farmingdale, NY 11735</p>
+            </div>
+            <div class="flex items-center gap-[10px]">
+                <img src="../../Images/Message.png" alt="">
+                <p class="text-[#3D3D3D] text-[14px]">contact@greenshop.com</p>
+            </div>
+            <div class="flex items-center gap-[10px]">
+                <img src="../../Images/Calling.png" alt="">
+                <p class="text-[#3D3D3D] text-[14px]">+88 01911 717 490</p>
+            </div>
+        </div>
+
+        <div class="t3 bg-[#FBFBFB] p-[30px] hidden grid md:grid-cols-4 border-b-1 border-[#46A35833]">
+            <div class="flex flex-col gap-[10px]">
+                <p class="text-[#3D3D3D] text-[18px]"><b>My Account</b></p>
+                <p class="text-[14px] text-[#3D3D3D]">My Account</p>
+                <p class="text-[14px] text-[#3D3D3D]">Our stores</p>
+                <p class="text-[14px] text-[#3D3D3D]">Contact us</p>
+                <p class="text-[14px] text-[#3D3D3D]">Career</p>
+                <p class="text-[14px] text-[#3D3D3D]">Specials</p>
+            </div>
+            <div class="flex flex-col gap-[10px]">
+                <p class="text-[#3D3D3D] text-[18px]"><b>Help & Guide</b></p>
+                <p class="text-[14px] text-[#3D3D3D]">Help Center</p>
+                <p class="text-[14px] text-[#3D3D3D]">How to Buy</p>
+                <p class="text-[14px] text-[#3D3D3D]">Shipping & Delivery</p>
+                <p class="text-[14px] text-[#3D3D3D]">Product Policy</p>
+                <p class="text-[14px] text-[#3D3D3D]">How to Return</p>
+            </div>
+            <div class="flex flex-col gap-[10px]">
+                <p class="text-[#3D3D3D] text-[18px]"><b>Categories</b></p>
+                <p class="text-[14px] text-[#3D3D3D]">House Plants</p>
+                <p class="text-[14px] text-[#3D3D3D]">Potter Plants</p>
+                <p class="text-[14px] text-[#3D3D3D]">Seeds</p>
+                <p class="text-[14px] text-[#3D3D3D]">Small Plants</p>
+                <p class="text-[14px] text-[#3D3D3D]">Accessories</p>
+            </div>
+            <div class="flex flex-col gap-[20px]">
+                <div class="flex flex-col gap-[10px]">
+                    <p class="text-[#3D3D3D] text-[18px]"><b>Social Media</b></p>
+                    <div class="icons flex items-center gap-[10px]">
+                        <div class="socialIcon p-[10px] border-1 border-[#46A35833] rounded-[4px]"><img src="../../Images/Facebook.png" alt=""></div>
+                        <div class="socialIcon p-[10px] border-1 border-[#46A35833] rounded-[4px]"><img src="../../Images/Instagram.png" alt=""></div>
+                        <div class="socialIcon p-[10px] border-1 border-[#46A35833] rounded-[4px]"><img src="../../Images/Twitter.png" alt=""></div>
+                        <div class="socialIcon p-[10px] border-1 border-[#46A35833] rounded-[4px]"><img src="../../Images/Linkedin.png" alt=""></div>
+                        <div class="socialIcon p-[10px] border-1 border-[#46A35833] rounded-[4px]"><img src="../../Images/Union.png" alt=""></div>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-[10px]">
+                    <p class="text-[#3D3D3D] text-[18px]"><b>We accept</b></p>
+                    <img src="../../Images/image 16.png" alt="" class="w-[220px] h-[26px]">
+                </div>
+            </div>
+        </div>
+
+        <p class="text-[#3D3D3D] text-[14px] text-center py-[20px]">© 2021 GreenShop. All Rights Reserved.</p>
+    </footer>
+
+
+
+
+
+   <dialog id="authDialog"  class="registerDialog">
+  <button class="modal-close " type="button" >&#10005;</button>
+ 
+  <div class="tabs">
+    <button class="tab-btn" type="button">Login</button>
+    <span class="tab-divider">|</span>
+    <button class="tab-btn active" type="button">Register</button>
+  </div>
+ 
+  <p class="subtitle">Enter your email and password to register.</p>
+ 
+  <form class="registerForm">
+    <div class="field">
+      <input required type="text" placeholder="Username" name="inpUsername">
+    </div>
+ 
+    <div class="field">
+      <input required type="text" placeholder="Enter your email address" name="inpEmail">
+    </div>
+ 
+    <div class="field">
+      <input required type="password" placeholder="Password" id="passwordInput" name="inpPassword">
+      <button type="button" class="toggle-visibility" onclick="passwordInput.type = passwordInput.type === 'password' ? 'text' : 'password'">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8M6.6 6.7C4.5 8.1 3 10 2 12c1.6 3.6 5.5 7 10 7 1.6 0 3.1-.4 4.5-1.1M9.9 4.2A10.6 10.6 0 0112 4c4.5 0 8.4 3.4 10 7-.6 1.3-1.4 2.6-2.5 3.7"/></svg>
+      </button>
+    </div>
+ 
+    <div class="field">
+      <input required type="password" placeholder="Confirm password" name="inpConfirm">
+    </div>
+ 
+    <button type="submit" class="registerBtn btn-primary">Register</button>
+  </form>
+ 
+  <div class="divider"><span>Or register with</span></div>
+ 
+  <button class="btn-social" type="button">
+    <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 8 3l5.7-5.7C34.5 6.1 29.5 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20c11 0 19.6-8 19.6-20 0-1.3-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.6 16 19 13 24 13c3.1 0 5.8 1.1 8 3l5.7-5.7C34.5 6.1 29.5 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 10-2 13.5-5.2l-6.2-5.3C29.3 35.4 26.8 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.6 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-1 3-3.1 5.4-5.9 6.9l6.2 5.3C39.5 37.1 44 31.5 44 24c0-1.3-.1-2.3-.4-3.5z"/></svg>
+    <span>Continue with Google</span>
+  </button>
+ 
+  <button class="btn-social" type="button">
+    <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#1877F2" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.7 4.53-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.89v2.26h3.32l-.53 3.49h-2.79V24C19.61 23.1 24 18.1 24 12.07z"/></svg>
+    <span>Continue with Facebook</span>
+  </button>
+</dialog>
+ 
+
+<!-- Media========================== -->
+<footer>
+  <nav class="md:hidden fixed bottom-5 left-1/2 -translate-x-1/2 w-[360px] h-[70px]
+              bg-white rounded-[30px] shadow-[0_8px_30px_rgba(0,0,0,0.12)]
+              flex items-center justify-between px-[24px] z-50">
+
+<a href="#">
+    <button class="nav-item active flex items-center justify-center w-[36px] h-[36px] transition-transform active:scale-90">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9.5 12 3l9 6.5"/>
+        <path d="M5 10v10a1 1 0 0 0 1 1h3v-6h6v6h3a1 1 0 0 0 1-1V10"/>
+      </svg>
+    </button></a>
+    <button class="nav-item flex items-center justify-center w-[36px] h-[36px] transition-transform active:scale-90">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.8 6.6a5.4 5.4 0 0 0-8.8-1.7 5.4 5.4 0 0 0-8.8 6.2c1.5 3.4 6.7 7.4 8.8 8.9 2.1-1.5 7.3-5.5 8.8-8.9a5.4 5.4 0 0 0 0-4.5Z"/>
+      </svg>
+    </button>
+
+  
+    <button class="scan absolute left-1/2 -translate-x-1/2 -top-[26px]
+                    bg-[#46A358] w-[58px] h-[58px] rounded-full
+                    shadow-[0_10px_20px_rgba(70,163,88,0.45)]
+                    flex items-center justify-center
+                    ring-[6px] ring-white transition-transform active:scale-95">
+      <img src="../../Images/Group.png" alt="Scan" class="w-[24px] h-[24px]">
+    </button>
+
+   
+    <button class="nav-item corzina2 flex items-center justify-center w-[36px] h-[36px] transition-transform active:scale-90 corzina2">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="9" cy="21" r="1"/>
+        <circle cx="18" cy="21" r="1"/>
+        <path d="M1 3h3l2.4 12.2a2 2 0 0 0 2 1.8h8.6a2 2 0 0 0 2-1.6L21 7H5.2"/>
+      </svg>
+    </button>
+
+ <a href="../../src/login/login.html"> <button class="nav-item flex items-center justify-center w-[36px] h-[36px] transition-transform active:scale-90">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4 21c0-4 4-6.5 8-6.5s8 2.5 8 6.5"/>
+      </svg>
+    </button></a>
+   
+
+  </nav>
+</footer>
+
+
+
+    <script src="../../src/info/js/main.js" type="module"></script>
+
+    
+</body>
+</html>
