@@ -1,3 +1,0 @@
-..# Greenshop
-# Greenshop
-# Greenshop
